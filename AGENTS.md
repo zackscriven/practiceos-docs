@@ -11,6 +11,7 @@
 
 - The product is **Private Practice OS**; **PracticeOS** is the short form used throughout these docs
 - The app is at `my.privatepracticeos.app`
+- The marketing site is `practiceos.site` (pricing at `practiceos.site/pricing`)
 - Never write "Private Practice CRM" (retired name) or "PPC" (internal shorthand)
 - **Private Practice Collective** is the company behind PracticeOS and the name of our Whop store. It grew out of Zack Scriven Media, Zack Scriven's agency and YouTube channel. Always write it out in full
 - PracticeOS is built on HighLevel. The About page names it
