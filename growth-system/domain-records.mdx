@@ -1,0 +1,145 @@
+---
+title: "Add your domain records for PracticeOS"
+sidebarTitle: "Domain records"
+description: "The seven DNS records that connect your landing pages (lp) and marketing email (lc) to PracticeOS, with tips for Cloudflare, GoDaddy and other DNS providers."
+keywords:
+  - "domain"
+  - "DNS"
+  - "subdomain"
+  - "CNAME"
+  - "SPF"
+  - "DKIM"
+  - "DMARC"
+  - "MX"
+  - "sending domain"
+  - "landing pages"
+---
+
+PracticeOS uses two subdomains of your own domain: `lp` for your landing pages and funnels, and `lc` for the marketing email you send from PracticeOS. You add seven DNS records once, wherever your domain's DNS is managed. Your website, your current inbox, and every record already on your domain stay exactly as they are. It takes about ten minutes, or you can forward this page to whoever manages your domain.
+
+## Add these records
+
+Type your domain to see the full name of each record. Most DNS providers add your domain to the end of the host for you, so you type only the short host, such as `lp`. If yours asks for the full name, use the one shown under it.
+
+<Visibility for="humans">
+  <DomainRecords />
+</Visibility>
+
+<Visibility for="agents">
+
+| # | Type | Host | Value | What it's for |
+| --- | --- | --- | --- | --- |
+| 1 | CNAME | `lp` | `sites.ludicrous.cloud` | Your landing pages and funnels |
+| 2 | TXT | `lc` | `v=spf1 include:spf.leadconnectorhq.com include:mailgun.org ~all` | SPF: lets PracticeOS send your marketing email |
+| 3 | MX | `lc` | `mxa.mailgun.org` (priority 10) | Receives replies and bounces for the sending domain |
+| 4 | MX | `lc` | `mxb.mailgun.org` (priority 10) | Backup for record 3 |
+| 5 | CNAME | `email.lc` | `mailgun.org` | Open and click tracking |
+| 6 | TXT | `_dmarc.lc` | `v=DMARC1; p=none;` | DMARC: tells inboxes how to treat mail from the sending domain |
+| 7 | TXT | Unique to your account | Unique to your account | DKIM: signs your email so inboxes trust it |
+
+</Visibility>
+
+Record 7 is DKIM, which signs your email so inboxes trust it. It's the only record that's different for every account. We send you its host and value once your account is ready. Copy both exactly.
+
+## Recommended: DMARC on your main domain
+
+If your main domain has no DMARC record yet, add this one too. If it already has one, leave it alone and tell us what it says.
+
+| Type | Host | Value |
+| --- | --- | --- |
+| TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com` |
+
+`p=none` only monitors. It doesn't block any email.
+
+## Tips by provider
+
+- **Cloudflare:** set records 1 and 5 to **DNS only** (grey cloud), not proxied. Proxied records won't verify.
+- **GoDaddy, Namecheap, Squarespace, Google:** type only the short host (`lp`, `lc`). They add your domain for you.
+- **Several records on one host:** records 2, 3 and 4 all use the host `lc`. That's expected. Add them as three separate records.
+- **TTL:** leave it on Automatic, or 3600.
+
+## Please don't
+
+- Change or delete any record that's already on your domain.
+- Touch the records for your main website or your current email (the `@`, `www` and existing MX records).
+- Add a second SPF record on your main domain.
+- Email us passwords. If you'd rather we add the records, invite us to your DNS provider instead.
+
+## When you're done
+
+Let us know the records are in. They usually work within a few minutes, sometimes a few hours. We verify both subdomains in PracticeOS and confirm, so this is finished before your [onboarding call](/growth-system/onboarding-call).
+
+Your landing pages then live at `lp.yourdomain.com`. To add tracking to your existing website, see [Connect your website](/growth-system/website).
+
+export const DomainRecords = () => {
+  const records = [
+    { n: 1, type: "CNAME", host: "lp", value: "sites.ludicrous.cloud", why: "Your landing pages and funnels" },
+    { n: 2, type: "TXT", host: "lc", value: "v=spf1 include:spf.leadconnectorhq.com include:mailgun.org ~all", why: "SPF: lets PracticeOS send your marketing email" },
+    { n: 3, type: "MX", host: "lc", value: "mxa.mailgun.org", note: "Priority 10", why: "Receives replies and bounces for the sending domain" },
+    { n: 4, type: "MX", host: "lc", value: "mxb.mailgun.org", note: "Priority 10", why: "Backup for record 3" },
+    { n: 5, type: "CNAME", host: "email.lc", value: "mailgun.org", why: "Open and click tracking" },
+    { n: 6, type: "TXT", host: "_dmarc.lc", value: "v=DMARC1; p=none;", why: "DMARC: tells inboxes how to treat mail from the sending domain" },
+  ];
+  const clean = (v) => (v || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
+  const [domain, setDomain] = useState("");
+  const [copied, setCopied] = useState("");
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get("domain");
+      if (q) setDomain(clean(q));
+    } catch (e) {}
+  }, []);
+  const shown = clean(domain) || "yourdomain.com";
+  const copy = (key, text) => {
+    try {
+      navigator.clipboard.writeText(text).then(() => {
+        setCopied(key);
+        setTimeout(() => setCopied(""), 1200);
+      });
+    } catch (e) {}
+  };
+  const border = "1px solid rgba(127,127,127,.25)";
+  const mono = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 13, wordBreak: "break-all" };
+  const btn = { padding: "4px 10px", borderRadius: 6, border: "1px solid rgba(127,127,127,.4)", background: "transparent", color: "inherit", font: "inherit", fontSize: 12, cursor: "pointer", whiteSpace: "nowrap" };
+  return (
+    <div className="not-prose" style={{ border, borderRadius: 12, padding: 16, display: "grid", gap: 12 }}>
+      <label style={{ display: "grid", gap: 6, fontSize: 14, fontWeight: 600 }}>
+        Your domain
+        <input
+          type="text"
+          value={domain}
+          placeholder="yourdomain.com"
+          onChange={(e) => setDomain(e.target.value)}
+          autoComplete="off"
+          spellCheck={false}
+          style={{ padding: "8px 10px", borderRadius: 8, border: "1px solid rgba(127,127,127,.4)", background: "transparent", color: "inherit", font: "inherit", fontWeight: 400 }}
+        />
+      </label>
+      {records.map((r) => (
+        <div key={r.n} style={{ borderTop: border, paddingTop: 10, display: "grid", gridTemplateColumns: "28px 64px minmax(0, 1fr)", gap: 8, alignItems: "start" }}>
+          <div style={{ fontSize: 13, opacity: 0.6 }}>{r.n}</div>
+          <div style={{ fontSize: 12, fontWeight: 700, padding: "2px 6px", borderRadius: 6, background: "rgba(124,99,148,.18)", textAlign: "center" }}>{r.type}</div>
+          <div style={{ display: "grid", gap: 6, minWidth: 0 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: 8 }}>
+              <span style={{ fontSize: 12, opacity: 0.7 }}>Host</span>
+              <span style={{ ...mono, fontWeight: 700 }}>{r.host}</span>
+              <span style={{ ...mono, opacity: 0.6 }}>{r.host + "." + shown}</span>
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+              <span style={{ fontSize: 12, opacity: 0.7 }}>Value</span>
+              <span style={{ ...mono, minWidth: 0, flex: "1 1 200px" }}>{r.value}</span>
+              {r.note ? <span style={{ fontSize: 12, opacity: 0.8 }}>{r.note}</span> : null}
+              <button type="button" style={btn} onClick={() => copy("v" + r.n, r.value)}>{copied === "v" + r.n ? "Copied" : "Copy value"}</button>
+            </div>
+            <div style={{ fontSize: 13, opacity: 0.75 }}>{r.why}</div>
+          </div>
+        </div>
+      ))}
+      <div style={{ borderTop: border, paddingTop: 10, display: "grid", gridTemplateColumns: "28px 64px minmax(0, 1fr)", gap: 8, alignItems: "start" }}>
+        <div style={{ fontSize: 13, opacity: 0.6 }}>7</div>
+        <div style={{ fontSize: 12, fontWeight: 700, padding: "2px 6px", borderRadius: 6, background: "rgba(124,99,148,.18)", textAlign: "center" }}>TXT</div>
+        <div style={{ fontSize: 14 }}>DKIM. The host and value are unique to your account. We send them to you once your account is ready.</div>
+      </div>
+    </div>
+  );
+};
