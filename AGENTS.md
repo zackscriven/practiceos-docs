@@ -11,7 +11,18 @@
 
 - The product is **Private Practice OS**; **PracticeOS** is the short form used throughout these docs
 - The app is at `my.privatepracticeos.app`
+- The marketing site is `practiceos.site` (pricing at `practiceos.site/pricing`)
 - Never write "Private Practice CRM" (retired name) or "PPC" (internal shorthand)
+- **Private Practice Collective** is the company behind PracticeOS and the name of our Whop store. It grew out of Zack Scriven Media, Zack Scriven's agency and YouTube channel. Always write it out in full
+- PracticeOS is built on HighLevel. The About page names it
+- We serve experts who run their own practice: health and wellness, and engineering and consulting
+
+## Facts to keep consistent
+
+- Pricing: never put prices in the docs. Link to https://practiceos.site/pricing
+- Support: **Support** in Whop, or email support@practiceos.site. Cancel or pause goes through either one
+- Content Engine members do not get a PracticeOS login. They connect their social accounts through a social connect invite link we send them, and we schedule posts for them
+- Usage costs (texting, email sending, phone numbers, calls, extra domains) are rebilled to the PracticeOS usage wallet. The Whop membership is a set subscription
 
 ## Style preferences
 
