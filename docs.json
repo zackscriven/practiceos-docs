@@ -33,7 +33,8 @@
       {
         "group": "Start here",
         "pages": [
-          "index"
+          "index",
+          "about"
         ]
       },
       {
@@ -168,8 +169,12 @@
             "href": "https://my.privatepracticeos.app"
           },
           {
-            "label": "privatepracticeos.app",
-            "href": "https://privatepracticeos.app"
+            "label": "Pricing",
+            "href": "https://practiceos.site/pricing"
+          },
+          {
+            "label": "practiceos.site",
+            "href": "https://practiceos.site"
           }
         ]
       }

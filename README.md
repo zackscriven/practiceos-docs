@@ -17,3 +17,7 @@ mint dev
 mint validate
 mint broken-links
 ```
+
+## License
+
+Copyright (c) 2026 Zack Scriven Media. All rights reserved. See [LICENSE](LICENSE).
