@@ -50,6 +50,10 @@ Every assistant follows the same three steps:
 
 Copy server addresses exactly as shown, including any slash at the end. Menu names inside your assistant change over time. If a label differs from the steps below, use your assistant's own help for adding a custom MCP connector.
 
+<Tip>
+  When your assistant asks you to name the connection, call it **PracticeOS LeadConnector**. The name is only a label, but this one makes it easy to find in your connector list and to recognize in a chat. It also keeps it apart from any other LeadConnector or CRM connections you have. Command-line tools use a short lowercase key instead, such as `leadconnector`.
+</Tip>
+
 ### Chat assistants
 
 <Tabs>
@@ -59,14 +63,14 @@ Copy server addresses exactly as shown, including any slash at the end. Menu nam
     **Claude.ai**
 
     1. Open Claude.ai, then go to **Settings → Connectors → Add custom connector**.
-    2. Set the server URL to `https://services.leadconnectorhq.com/mcp/anthropic/v2`.
+    2. Name it **PracticeOS LeadConnector** and set the server URL to `https://services.leadconnectorhq.com/mcp/anthropic/v2`.
     3. Select **Connect** and complete the sign-in (sign in, pick your sub-account, approve).
     4. Start a new chat. The LeadConnector tools are now available.
 
     **Claude Cowork**
 
     1. In Claude Cowork, open the connectors or integrations settings and choose **Add custom connector**.
-    2. Set the server URL to `https://services.leadconnectorhq.com/mcp/anthropic/v2`.
+    2. Name it **PracticeOS LeadConnector** and set the server URL to `https://services.leadconnectorhq.com/mcp/anthropic/v2`.
     3. Complete the sign-in. Your Cowork agents can now use the LeadConnector tools.
   </Tab>
   <Tab title="ChatGPT">
@@ -80,7 +84,7 @@ Copy server addresses exactly as shown, including any slash at the end. Menu nam
 
     1. Check that your account or workspace allows custom MCP connections.
     2. In ChatGPT Plugins, select the plus button, then **Add custom MCP server**.
-    3. Enter a name and description. Under **Connection**, add `https://services.leadconnectorhq.com/mcp/openai/v2/` as the MCP server URL. This address ends with a slash.
+    3. Enter the name **PracticeOS LeadConnector** and a short description. Under **Connection**, add `https://services.leadconnectorhq.com/mcp/openai/v2/` as the MCP server URL. This address ends with a slash.
     4. Finish creating the plugin and complete the sign-in.
     5. Start a new conversation, type **@**, and select LeadConnector.
 
@@ -103,7 +107,7 @@ Copy server addresses exactly as shown, including any slash at the end. Menu nam
     **Custom connector**
 
     1. In the Grok Bot desktop app, open **Connect apps** and choose **Add a custom connector**.
-    2. Name it LeadConnector, choose **Remote HTTPS**, and enter `https://services.leadconnectorhq.com/mcp/grok/v2` as the server URL.
+    2. Name it **PracticeOS LeadConnector**, choose **Remote HTTPS**, and enter `https://services.leadconnectorhq.com/mcp/grok/v2` as the server URL.
     3. Save the connector and complete the sign-in when prompted.
 
     Custom connectors depend on your account and team settings.
