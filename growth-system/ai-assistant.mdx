@@ -1,0 +1,217 @@
+---
+title: "Connect an AI assistant to PracticeOS with MCP"
+sidebarTitle: "AI assistant"
+description: "Connect Claude, ChatGPT, or another AI assistant to your PracticeOS account with the LeadConnector MCP server, then ask it to work with your contacts."
+keywords: ["MCP", "LeadConnector MCP", "AI assistant", "Claude", "ChatGPT", "Claude Code", "Codex", "Cursor", "Muse", "Grok Bot", "custom connector"]
+---
+
+The LeadConnector MCP server lets an AI assistant such as Claude or ChatGPT work directly in your PracticeOS account. You connect it once, sign in, choose the sub-account to connect, and then ask for things like finding a contact, booking an appointment, or scheduling a social post. This page shows how to connect each supported assistant.
+
+MCP (Model Context Protocol) is an open standard for connecting AI assistants to the apps you use. You don't need an API key or a token: you sign in with your login and approve the access you want to give.
+
+## What you can ask
+
+The connection covers more than 700 actions across 38 features, including conversations, calendars, contacts, opportunities, invoices, social posts, email marketing, workflows, and media storage. Which actions are available depends on the permissions you approve and the features turned on in your sub-account.
+
+Example requests:
+
+- "Show me the last 5 contacts I added."
+- "Catch me up on Jane Cooper: her latest messages, upcoming appointments, open deals, and unpaid invoices."
+- "Find an open consultation slot next week, book Jane Cooper, then text her the appointment details."
+- "Schedule these three posts on our connected Facebook account for Monday, Wednesday, and Friday at 9 a.m."
+
+Some actions need existing setup first, such as a sending number for text messages or a connected social account for posting.
+
+## Before you start
+
+- This page is for Growth System members. Content Engine members don't have a PracticeOS login, so there is nothing to connect.
+- Sign in with your PracticeOS login. The sign-in page for the connection is on leadconnectorhq.com, a LeadConnector domain. That address is expected.
+- Your AI assistant must support remote MCP servers that sign in with a web login. The tabs below cover the assistants LeadConnector lists.
+
+<Warning>
+  Whatever the assistant reads in your account is shared with your AI provider. Check your own privacy obligations and your provider's terms before you connect an account that holds sensitive client information.
+</Warning>
+
+## Connect your assistant
+
+Every assistant follows the same three steps:
+
+<Steps>
+  <Step title="Add the connection">
+    Add the official app, or add the server address shown for your assistant below.
+  </Step>
+  <Step title="Sign in and choose your sub-account">
+    Sign in with your login, choose the sub-account (or sub-accounts) to connect, and approve the permissions.
+  </Step>
+  <Step title="Ask your first question">
+    Start a new chat and ask: "Show me the last 5 contacts I added."
+  </Step>
+</Steps>
+
+Copy server addresses exactly as shown, including any slash at the end. Menu names inside your assistant change over time. If a label differs from the steps below, use your assistant's own help for adding a custom MCP connector.
+
+### Chat assistants
+
+<Tabs>
+  <Tab title="Claude">
+    Claude connects to `https://services.leadconnectorhq.com/mcp/anthropic/v2`.
+
+    **Claude.ai**
+
+    1. Open Claude.ai, then go to **Settings → Connectors → Add custom connector**.
+    2. Set the server URL to `https://services.leadconnectorhq.com/mcp/anthropic/v2`.
+    3. Select **Connect** and complete the sign-in (sign in, pick your sub-account, approve).
+    4. Start a new chat. The LeadConnector tools are now available.
+
+    **Claude Cowork**
+
+    1. In Claude Cowork, open the connectors or integrations settings and choose **Add custom connector**.
+    2. Set the server URL to `https://services.leadconnectorhq.com/mcp/anthropic/v2`.
+    3. Complete the sign-in. Your Cowork agents can now use the LeadConnector tools.
+  </Tab>
+  <Tab title="ChatGPT">
+    **Official app**
+
+    1. Open the official LeadConnector app in ChatGPT and connect it.
+    2. Complete the sign-in (sign in, pick your sub-account, approve).
+    3. Start a new conversation and select the connected app from the **@** menu.
+
+    **Custom connection**
+
+    1. Check that your account or workspace allows custom MCP connections.
+    2. In ChatGPT Plugins, select the plus button, then **Add custom MCP server**.
+    3. Enter a name and description. Under **Connection**, add `https://services.leadconnectorhq.com/mcp/openai/v2/` as the MCP server URL. This address ends with a slash.
+    4. Finish creating the plugin and complete the sign-in.
+    5. Start a new conversation, type **@**, and select LeadConnector.
+
+    Menu names and availability change over time. See OpenAI's custom MCP setup guide for the current steps.
+  </Tab>
+  <Tab title="Muse">
+    1. Connect through the official app in Muse.
+    2. Complete the sign-in (sign in, pick your sub-account, approve).
+    3. Select the connected app in your chat.
+
+    If you add a custom connection instead, Muse connects to `https://services.leadconnectorhq.com/mcp/muse/v2/`.
+  </Tab>
+  <Tab title="Grok Bot">
+    **Official app**
+
+    1. Open Grok Bot, go to **Connect apps**, and add the official LeadConnector app.
+    2. Complete the sign-in (sign in, pick your sub-account, approve).
+    3. In chat, type **@** and select the connected app.
+
+    **Custom connector**
+
+    1. In the Grok Bot desktop app, open **Connect apps** and choose **Add a custom connector**.
+    2. Name it LeadConnector, choose **Remote HTTPS**, and enter `https://services.leadconnectorhq.com/mcp/grok/v2` as the server URL.
+    3. Save the connector and complete the sign-in when prompted.
+
+    Custom connectors depend on your account and team settings.
+  </Tab>
+</Tabs>
+
+### Developer tools
+
+<Tabs>
+  <Tab title="Claude Code">
+    Add the server from the command line:
+
+    ```bash
+    claude mcp add --transport http leadconnector https://services.leadconnectorhq.com/mcp/anthropic/v2
+    ```
+
+    Or add it to `.mcp.json` at your project root:
+
+    ```json .mcp.json
+    {
+      "mcpServers": {
+        "leadconnector": {
+          "type": "http",
+          "url": "https://services.leadconnectorhq.com/mcp/anthropic/v2"
+        }
+      }
+    }
+    ```
+
+    Run `/mcp` in Claude Code and follow the prompts to sign in. To check the configuration, run:
+
+    ```bash
+    claude mcp list
+    ```
+  </Tab>
+  <Tab title="Codex">
+    Add the server, then start the sign-in:
+
+    ```bash
+    codex mcp add leadconnector --url https://services.leadconnectorhq.com/mcp/openai/v2/
+    codex mcp login leadconnector
+    ```
+
+    In the Codex IDE extension, open the gear menu, then **MCP servers → Add server**. Choose **Streamable HTTP** and enter the same URL. Save the server, select **Restart extension**, then select **Authenticate** when sign-in is required.
+  </Tab>
+  <Tab title="Cursor">
+    Add the server to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` to make it available in every project. If you already have MCP servers configured, add the `leadconnector` entry to your existing `mcpServers` object.
+
+    ```json .cursor/mcp.json
+    {
+      "mcpServers": {
+        "leadconnector": {
+          "url": "https://services.leadconnectorhq.com/mcp/cursor/v2"
+        }
+      }
+    }
+    ```
+
+    Complete the sign-in when Cursor prompts you.
+  </Tab>
+</Tabs>
+
+## Stay in control
+
+The assistant only gets the access you give it, and LeadConnector checks that access each time it acts.
+
+- **You choose the sub-accounts.** The assistant can only work in the sub-accounts you selected when you connected.
+- **You choose the permissions.** It can only take actions your approved permissions allow.
+- **No passwords or API keys to share.** You sign in on LeadConnector's own sign-in page, and the assistant never sees your password.
+- **Preview before anything changes.** Ask the assistant to preview a change first. A preview shows the proposed request without running it. It doesn't confirm that the change will succeed.
+- **Approve each change.** If your assistant supports approvals, keep it set to ask before every action that changes your data.
+- **Workflows start as drafts.** A new workflow is saved as a draft, so nothing goes live until you publish it.
+- **Disconnect any time.** Remove the connection in your assistant, or revoke the app from your account.
+
+<Warning>
+  Actions affect your real account. Sending a message starts delivery, deleting a record can remove it permanently, publishing a workflow activates its triggers, and buying a phone number can cost money. Changes can't be undone through the assistant. Try unfamiliar requests in a test sub-account first.
+</Warning>
+
+## How it works
+
+The connection gives your assistant four tools. It uses them to find the right action for your request, read what the action needs, and run it.
+
+| Tool | What it does |
+| --- | --- |
+| `list_locations` | Lists the sub-accounts the connection can use, so the right one is chosen. |
+| `search_operations` | Finds the action that fits a request. It only returns actions your permissions allow. |
+| `describe_operation` | Shows what an action needs, with an example, the permissions it requires, and safety information. |
+| `execute_operation` | Runs the action after checking permissions and sub-account access, or previews it without sending anything. |
+
+Each action runs separately, so review the results when a request has several steps.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The assistant reports a permission error">
+    A missing permission may mean you need to disconnect and reconnect to approve it. Refreshing the connection doesn't add permissions. An action can also be unavailable because the sub-account isn't authorized, the feature isn't turned on, or a required service isn't connected.
+  </Accordion>
+  <Accordion title="New actions don't show up after I approve permissions">
+    New permissions need a fresh approval. Some assistants also need a new chat or a tool refresh before they see the change.
+  </Accordion>
+  <Accordion title="The assistant can't upload a file I attached">
+    Chat attachments aren't passed to PracticeOS automatically. If your assistant can supply the original file, you can upload up to 25 MB per file to Media Storage, and your assistant may set a lower limit. Otherwise the assistant can link you to the Media Storage page to upload it yourself, or add an existing public HTTPS file by link. A file added by link stays hosted where it is.
+  </Accordion>
+  <Accordion title="I don't know what to ask">
+    Ask the assistant what it can do with a feature, for example "What can you do with invoices?"
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? [Contact support](/support).
+
+The full reference, including setup videos, is in LeadConnector's [MCP server guide](https://marketplace.leadconnectorhq.com/docs/other/mcp/).
