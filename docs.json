@@ -63,7 +63,8 @@
         "group": "Whop",
         "pages": [
           "whop/membership",
-          "whop/sell-on-whop"
+          "whop/sell-on-whop",
+          "whop/referrals"
         ]
       },
       {
