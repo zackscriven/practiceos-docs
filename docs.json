@@ -56,7 +56,8 @@
         "pages": [
           "content-engine/quickstart",
           "content-engine/prepare-for-your-session",
-          "content-engine/after-your-session"
+          "content-engine/after-your-session",
+          "content-engine/discord-bot"
         ]
       },
       {
